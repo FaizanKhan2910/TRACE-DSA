@@ -3,17 +3,17 @@ import { NextRequest, NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
+const LIVE_API_URL = "https://trace-kunal-kushwaha-dsa-lecture.onrender.com";
+
 const apiUrl = () => {
   // Local development should exercise the backend in this checkout so its
   // collection, playlist manifest, and retrieval logic match the CLI.
   if (process.env.NODE_ENV === "development") {
     return "http://127.0.0.1:8000";
   }
-  return (
-    process.env.KDSA_API_URL ||
-    process.env.TRACE_API_URL ||
-    "https://trace-kunal-kushwaha-dsa-lecture.onrender.com"
-  ).replace(/\/$/, "");
+  // Keep production pinned to the deployed API. Local .env values must never
+  // leak into Vercel and redirect production requests to an unreachable loopback.
+  return LIVE_API_URL;
 };
 const isLocalDev = () => process.env.NODE_ENV === "development";
 
