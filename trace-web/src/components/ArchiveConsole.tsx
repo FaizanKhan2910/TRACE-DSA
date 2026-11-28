@@ -500,7 +500,7 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                         : "text-[#8e8c84] hover:text-white"
                     }`}
                   >
-                    {m === "standard" ? "Quick search" : "Broader search"}
+                    {m === "standard" ? "Quick search" : "Hardcore"}
                   </button>
                 ))}
               </div>

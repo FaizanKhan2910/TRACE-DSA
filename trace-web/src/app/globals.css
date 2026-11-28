@@ -1677,7 +1677,7 @@ body:has(.landing-page) {
   gap: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 130px;
 }
 .landing-stats-heading {
   display: flex;
@@ -1999,11 +1999,11 @@ body:has(.landing-page) {
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-left: 3.5px solid #ff6a3d !important;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04) !important;
+  background: rgba(14, 11, 24, 0.85) !important;
   color: #f5f0ea !important;
   font: italic 20px/1.4 var(--font-serif), Georgia, serif;
   backdrop-filter: blur(14px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 106, 61, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 106, 61, 0.18);
 }
 .landing-quote span {
   color: #a79fb8 !important;
