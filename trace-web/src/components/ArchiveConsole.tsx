@@ -27,7 +27,7 @@ interface QueryResultState {
 
 const emptyResult: QueryResultState = {
   query: "",
-  mode: "deep",
+  mode: "standard",
   covered: false,
   top_score: 0,
   sub_queries: [],
@@ -43,7 +43,7 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
   const [liveBackend, setLiveBackend] = useState<boolean | null>(null);
   const [backendStatus, setBackendStatus] = useState<BackendHealthResponse | null>(null);
   const [probingBackend, setProbingBackend] = useState<boolean>(true);
-  const [mode, setMode] = useState<"standard" | "deep">("deep");
+  const [mode, setMode] = useState<"standard" | "deep">("standard");
   const [question, setQuestion] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
   const [stepLabel, setStepLabel] = useState<string>("CONNECTING TO DEPLOYED TRACE API...");
@@ -496,11 +496,11 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                       mode === m
                         ? m === "deep"
                           ? "bg-[#ff4d0a] text-[#090a0d] font-bold shadow-[0_0_12px_rgba(255,77,10,0.45)]"
-                          : "bg-[#3b82f6] text-white font-bold"
+                          : "bg-white/20 text-white font-bold border border-white/20 shadow-[0_0_10px_rgba(255,255,255,0.15)]"
                         : "text-[#8e8c84] hover:text-white"
                     }`}
                   >
-                    {m === "standard" ? "Quick search" : "Hardcore"}
+                    {m === "standard" ? "Quick search" : "Deep search"}
                   </button>
                 ))}
               </div>
