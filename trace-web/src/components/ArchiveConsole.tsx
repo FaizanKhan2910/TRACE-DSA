@@ -139,11 +139,11 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
 
     const syncPanelHeight = () => {
       if (!desktopLayout.matches) {
-        setRightPanelHeight((current) => (current === null ? current : null));
+        setRightPanelHeight(null);
         return;
       }
-      const nextHeight = Math.ceil(leftPanel.getBoundingClientRect().height);
-      setRightPanelHeight((current) => (current === nextHeight ? current : nextHeight));
+      // Keep right panel contained to an ergonomic viewport-friendly max height
+      setRightPanelHeight(620);
     };
 
     const observer = new ResizeObserver(syncPanelHeight);
@@ -357,7 +357,7 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
             if (excerpt) selectSource(excerpt, citeNum - 1);
             else handleCitationClick(citeNum);
           }}
-          className={`inline-flex items-center justify-center mx-1 px-1.5 py-0.5 rounded font-mono-tech text-lg font-bold align-baseline transition cursor-pointer ${
+          className={`inline-flex items-center justify-center mx-1 px-1.5 py-0.5 rounded font-mono-tech text-xs font-bold align-baseline transition cursor-pointer ${
             isActive
               ? "bg-[#ff4d0a] text-[#090a0d] shadow-[0_0_16px_rgba(255,77,10,0.8)]"
               : "bg-[#3b82f6]/25 text-[#93c5fd] border border-[#3b82f6]/50 hover:bg-[#ff4d0a] hover:text-[#090a0d]"
@@ -384,57 +384,57 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
     <>
     <section
       id="query"
-      className="console-obsidian relative border-y border-white/10 py-20 lg:py-24 overflow-hidden"
+      className="console-obsidian relative border-y border-white/10 py-12 lg:py-16 overflow-hidden scroll-mt-24"
     >
       {/* Massive ghost typography backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -right-10 -top-6 font-display font-extrabold text-[18vw] leading-none tracking-[-0.08em] text-white/[0.025]"
+        className="pointer-events-none select-none absolute -right-10 -top-6 font-display font-extrabold text-[14vw] leading-none tracking-[-0.08em] text-white/[0.02]"
       >
         TRACE
       </div>
 
-      <div className="relative z-10 mx-auto w-[96vw] max-w-[2700px] px-5 sm:px-8">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between mb-10">
+      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 sm:px-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-8">
           <div>
-            <div className="font-mono-tech text-lg uppercase tracking-[0.16em] text-[#34d399] flex items-center gap-2">
+            <div className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#34d399] flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#1cb67c] shadow-[0_0_12px_#1cb67c] animate-pulse" />
               TIMESTAMP INDEX // SEARCH ALL 69 LECTURES
             </div>
-            <h2 className="font-display text-[clamp(2.1rem,4.4vw,3.75rem)] font-bold tracking-[-0.04em] leading-[1.02] mt-3 text-[#f4f0e8]">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.03em] leading-tight mt-2 text-[#f4f0e8]">
               Find the explanation.{" "}
               <span className="font-normal text-[#ff9e44]">
                 Open its source.
               </span>
             </h2>
           </div>
-          <p className="max-w-lg text-xl sm:text-xl leading-relaxed text-[#c4c0b7]">
+          <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#c4c0b7]">
             Ask about a Java or DSA concept. Read an answer alongside matching transcript passages and jump to the original lesson.
           </p>
         </div>
 
         {/* Main Obsidian Hardware Shell */}
-        <div className="rounded-xl border border-white/15 bg-[#0e1015]/95 backdrop-blur-2xl shadow-[0_38px_100px_rgba(0,0,0,0.85)] overflow-hidden">
+        <div className="rounded-xl border border-white/15 bg-[#0e1015]/95 backdrop-blur-2xl shadow-[0_24px_70px_rgba(0,0,0,0.85)] overflow-hidden">
           {/* Top Console Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-white/10 bg-black/30">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-[#ff5b1f] to-[#e63900] text-[#090a0d] font-bold flex items-center justify-center shadow-[0_0_24px_rgba(255,77,10,0.55)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-white/10 bg-black/30">
+            <div className="flex items-center gap-2.5">
+              <div className="h-7 w-7 rounded-md bg-gradient-to-br from-[#ff5b1f] to-[#e63900] text-[#090a0d] font-bold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(255,77,10,0.55)]">
                 ↗
               </div>
               <div>
-                <div className="font-display text-xl font-bold tracking-wide text-white">
+                <div className="font-display text-sm sm:text-base font-bold tracking-wide text-white">
                   TRACE / LECTURE SEARCH
                 </div>
-                <div className="font-mono-tech text-lg text-[#b0ada5]">
+                <div className="font-mono-tech text-xs text-[#b0ada5]">
                   Java &amp; DSA lessons · answers linked to transcript sources
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               {/* Live Backend Connection Indicator */}
               <div
-                className={`px-3 py-1 rounded-full border font-mono-tech text-base sm:text-lg inline-flex items-center gap-2 ${
+                className={`px-2.5 py-0.5 rounded-full border font-mono-tech text-xs inline-flex items-center gap-1.5 ${
                   probingBackend
                     ? "border-amber-500/40 bg-amber-500/10 text-[#ffbd73]"
                     : liveBackend
@@ -443,7 +443,7 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                 }`}
               >
                 <span
-                  className={`h-2 w-2 rounded-full ${
+                  className={`h-1.5 w-1.5 rounded-full ${
                     probingBackend
                       ? "bg-[#ffbd73] animate-pulse"
                       : liveBackend
@@ -474,16 +474,16 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
           </div>
 
           {/* Preset Query Chips + Mode Switch + Input */}
-          <div className="p-5 sm:p-6 border-b border-white/10 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="font-mono-tech text-base sm:text-lg text-[#aaa79f]">
+          <div className="p-4 sm:p-5 border-b border-white/10 space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="font-mono-tech text-xs text-[#aaa79f]">
                 {backendStatus
                   ? `${backendStatus.collection || "lecture archive"} · ${Number(backendStatus.vectors ?? 2933).toLocaleString()} indexed passages`
                   : "Checking live backend health…"}
               </div>
 
               {/* Standard vs Deep Search Toggle */}
-              <div className="inline-flex rounded-sm border border-white/15 bg-black/50 p-1">
+              <div className="inline-flex rounded border border-white/15 bg-black/50 p-0.5">
                 {(["standard", "deep"] as const).map((m) => (
                   <button
                     key={m}
@@ -492,10 +492,10 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                       setMode(m);
                       if (question.trim()) executeQuery(question, m);
                     }}
-                    className={`font-mono-tech text-lg px-3 py-1.5 rounded-sm transition cursor-pointer ${
+                    className={`font-mono-tech text-xs px-2.5 py-1 rounded transition cursor-pointer ${
                       mode === m
                         ? m === "deep"
-                          ? "bg-[#ff4d0a] text-[#090a0d] font-bold shadow-[0_0_16px_rgba(255,77,10,0.45)]"
+                          ? "bg-[#ff4d0a] text-[#090a0d] font-bold shadow-[0_0_12px_rgba(255,77,10,0.45)]"
                           : "bg-[#3b82f6] text-white font-bold"
                         : "text-[#8e8c84] hover:text-white"
                     }`}
@@ -512,7 +512,7 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                 e.preventDefault();
                 executeQuery(question, mode);
               }}
-              className="rounded-lg border border-white/15 bg-[#07080b] p-3.5 sm:p-4 focus-within:border-[#ff4d0a] focus-within:shadow-[0_0_0_3px_rgba(255,77,10,0.18)] transition flex flex-col sm:flex-row gap-3"
+              className="rounded-lg border border-white/15 bg-[#07080b] p-3 focus-within:border-[#ff4d0a] focus-within:shadow-[0_0_0_2px_rgba(255,77,10,0.18)] transition flex flex-col sm:flex-row gap-2.5"
             >
               <textarea
                 id="trace-question-input"
@@ -526,14 +526,14 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                   }
                 }}
                 placeholder="Ask any Java or DSA question (e.g. 'Explain binary search logic', 'Why does start + (end - start)/2 prevent overflow?')..."
-                className="flex-1 bg-transparent text-[#f4f0e8] placeholder-[#5a5d66] font-mono-tech text-xl leading-relaxed outline-none resize-none min-h-[46px]"
+                className="flex-1 bg-transparent text-[#f4f0e8] placeholder-[#5a5d66] font-mono-tech text-sm leading-relaxed outline-none resize-none min-h-[38px]"
               />
               <div className="flex items-center gap-2 shrink-0">
                 {question.trim() && (
                   <button
                     type="button"
                     onClick={handleClear}
-                    className="font-mono-tech text-base px-3 py-3 rounded-md border border-white/15 bg-white/5 hover:bg-white/10 text-[#d7d3ca] transition cursor-pointer"
+                    className="font-mono-tech text-xs px-2.5 py-2 rounded border border-white/15 bg-white/5 hover:bg-white/10 text-[#d7d3ca] transition cursor-pointer"
                   >
                     CLEAR
                   </button>
@@ -541,16 +541,16 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                 <button
                   type="submit"
                   disabled={loading}
-                  className="btn-ember-glow font-mono-tech text-xl px-5 py-3 rounded-md inline-flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 cursor-pointer"
+                  className="btn-ember-glow font-mono-tech text-xs sm:text-sm px-4 py-2 rounded inline-flex items-center justify-center gap-2 shrink-0 disabled:opacity-60 cursor-pointer"
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      {mode === "deep" ? "SEARCHING MORE LESSONS..." : "SEARCHING..."}
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      {mode === "deep" ? "SEARCHING MORE..." : "SEARCHING..."}
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-4 h-4" />
+                      <Sparkles className="w-3.5 h-3.5" />
                       SEARCH ARCHIVE ↗
                     </>
                   )}
@@ -559,8 +559,8 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
             </form>
 
             <details className="api-details">
-              <summary>Developer details · API request</summary>
-            <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 rounded-md border border-white/10 bg-black/40 font-mono-tech text-lg">
+              <summary className="text-xs text-[#8e8c84] hover:text-[#c4c0b7] cursor-pointer">Developer details · API request</summary>
+            <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2 rounded border border-white/10 bg-black/40 font-mono-tech text-xs mt-2">
               <div className="flex items-center gap-2 text-[#34d399] min-w-0">
                 <Terminal className="w-3.5 h-3.5 text-[#ff4d0a] shrink-0" />
                 <span className="truncate">
@@ -571,7 +571,7 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                 type="button"
                 onClick={copyCli}
                 disabled={!currentCliCommand}
-                className="px-2.5 py-1 rounded border border-white/15 bg-white/5 hover:border-[#ff4d0a] text-[#f4f0e8] inline-flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-40"
+                className="px-2 py-0.5 rounded border border-white/15 bg-white/5 hover:border-[#ff4d0a] text-[#f4f0e8] inline-flex items-center gap-1 shrink-0 cursor-pointer disabled:opacity-40"
               >
                 {copiedCli ? <Check className="w-3 h-3 text-[#34d399]" /> : <Copy className="w-3 h-3" />}
                 {copiedCli ? "Copied" : "Copy cURL"}
@@ -581,10 +581,10 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
           </div>
 
           {/* Split Verified Answer + Excerpt Receipts */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/10 items-start">
             {/* Left: Query Plan + Streamed Answer */}
-            <div ref={leftPanelRef} className="lg:col-span-6 p-5 sm:p-6 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-lg">
+            <div ref={leftPanelRef} className="lg:col-span-6 p-4 sm:p-5 space-y-3.5 lg:max-h-[580px] lg:overflow-y-auto custom-scrollbar">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
                 <span
                   className={result.covered && !result.synthesis_error ? "text-[#34d399]" : "text-[#ff9e44]"}
                 >
@@ -596,8 +596,8 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
               </div>
 
               {/* Sub-Queries Plan Indicator */}
-              <div className="rounded-md border border-white/10 bg-black/35 p-4 space-y-2">
-                <div className="font-mono-tech text-lg tracking-[0.1em] text-[#b0ada5]">
+              <div className="rounded-md border border-white/10 bg-black/35 p-3 space-y-1.5">
+                <div className="font-mono-tech text-xs tracking-[0.1em] text-[#b0ada5]">
                   {result.query && result.mode === "deep"
                     ? `RELATED SEARCH PHRASES (${result.sub_queries.length})`
                     : result.query
@@ -607,7 +607,7 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                 {result.sub_queries.map((sq, i) => (
                   <div
                     key={i}
-                    className="flex items-start gap-2 font-mono-tech text-xl text-[#d7d3ca]"
+                    className="flex items-start gap-1.5 font-mono-tech text-xs text-[#d7d3ca]"
                   >
                     <span className="text-[#ff4d0a] font-bold shrink-0">Q{i + 1}</span>
                     <span>{sq}</span>
@@ -616,8 +616,8 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
               </div>
 
               {/* Grounded Answer Prose with Clickable Citations */}
-              <div className="rounded-md border border-white/10 bg-[#12151c] p-5">
-                <div className="font-mono-tech text-lg tracking-[0.1em] text-[#34d399] mb-3 flex items-center justify-between gap-2">
+              <div className="rounded-md border border-white/10 bg-[#12151c] p-4">
+                <div className="font-mono-tech text-xs tracking-[0.1em] text-[#34d399] mb-2.5 flex items-center justify-between gap-2">
                   {result.synthesis_error ? (
                     <span className="text-[#ff9e44]">SYNTHESIS ERROR · SHOWING RETRIEVED EXCERPTS</span>
                   ) : result.covered ? (
@@ -629,17 +629,17 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                     </span>
                   )}
                   {result.latency_ms > 0 && (
-                    <span className="font-mono-tech text-sm text-[#8e8c84]">{result.latency_ms}ms</span>
+                    <span className="font-mono-tech text-xs text-[#8e8c84]">{result.latency_ms}ms</span>
                   )}
                 </div>
 
                 {result.synthesis_error && (
-                  <div className="mb-4 p-3 rounded bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm font-mono-tech">
+                  <div className="mb-3 p-2.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs font-mono-tech">
                     The answer service had a problem ({result.synthesis_error}), but matching transcript passages were retrieved successfully.
                   </div>
                 )}
 
-                <p className="text-xl leading-[1.75] text-[#ebe7df]">
+                <div className="text-sm sm:text-base leading-relaxed text-[#ebe7df]">
                   {loading ? (
                     <span className="inline-flex items-center gap-2 text-[#ff9e44]" role="status">
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -654,11 +654,11 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                   ) : (
                     renderCitedProse(streamedText || result.answer)
                   )}
-                </p>
+                </div>
 
                 {result.excerpts.length > 0 && (
-                  <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center gap-2">
-                    <span className="font-mono-tech text-lg text-[#b0ada5] mr-1">
+                  <div className="mt-3.5 pt-3 border-t border-white/10 flex flex-wrap items-center gap-1.5">
+                    <span className="font-mono-tech text-xs font-semibold text-[#b0ada5] mr-1">
                       SELECT SOURCE:
                     </span>
                     {result.excerpts.map((ex, i) => (
@@ -666,10 +666,10 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                         key={i}
                         type="button"
                         onClick={() => selectSource(ex, i)}
-                        className={`font-mono-tech text-lg px-2.5 py-1 rounded-sm border transition cursor-pointer ${
+                        className={`font-mono-tech text-xs px-2 py-0.5 rounded transition cursor-pointer ${
                           activeCite === i + 1
-                            ? "bg-[#ff4d0a] text-[#090a0d] border-[#ff4d0a] font-bold"
-                            : "bg-[#1a2234] text-[#93c5fd] border-[#3b82f6]/40 hover:border-[#ff4d0a]"
+                            ? "bg-[#ff4d0a] text-[#090a0d] border border-[#ff4d0a] font-bold"
+                            : "bg-[#1a2234] text-[#93c5fd] border border-[#3b82f6]/40 hover:border-[#ff4d0a]"
                         }`}
                       >
                         [{i + 1}] @ {ex.timestamp}
@@ -682,53 +682,52 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
 
             {/* Right: Retrieved Qdrant Excerpt Cards */}
             <div
-              className="lg:col-span-6 min-w-0 p-5 sm:p-6 space-y-3.5 overflow-y-auto"
-              style={rightPanelHeight === null ? undefined : { height: rightPanelHeight, maxHeight: rightPanelHeight }}
+              className="lg:col-span-6 min-w-0 p-4 sm:p-5 space-y-3 lg:max-h-[580px] lg:overflow-y-auto custom-scrollbar"
             >
-              <div className="font-mono-tech text-lg tracking-[0.1em] text-[#b0ada5] flex items-center justify-between gap-3">
+              <div className="font-mono-tech text-xs tracking-[0.08em] text-[#b0ada5] flex items-center justify-between gap-3">
                 <span>MATCHING LECTURE PASSAGES ({result.excerpts.length})</span>
-                <span>INDEX: {result.collection || backendStatus?.collection || "dsa_lectures_384"} · {result.vectors != null ? result.vectors.toLocaleString() : Number(backendStatus?.vectors ?? 2933).toLocaleString()} PASSAGES</span>
+                <span className="truncate">INDEX: {result.collection || backendStatus?.collection || "dsa_lectures_384"} · {result.vectors != null ? result.vectors.toLocaleString() : Number(backendStatus?.vectors ?? 2933).toLocaleString()} PASSAGES</span>
               </div>
 
               {selectedSource ? (
-                <div ref={playerAreaRef} className="selected-source-panel">
-                  <span className="source-kicker">SOURCE SELECTED · {selectedSource.timestamp}</span>
-                  <strong>{selectedSource.video_title}</strong>
-                  <p>Open the lecture in the study workspace to watch this moment and browse its matching passages.</p>
-                  <button type="button" onClick={() => setTheaterOpen(true)}>Open study workspace <ExternalLink size={15} /></button>
+                <div ref={playerAreaRef} className="selected-source-panel p-3.5 rounded-lg border border-[#ff4d0a]/40 bg-[#ff4d0a]/[0.08] space-y-1.5">
+                  <span className="source-kicker text-xs font-mono text-[#ff9e44]">SOURCE SELECTED · {selectedSource.timestamp}</span>
+                  <strong className="block text-sm font-semibold text-white">{selectedSource.video_title}</strong>
+                  <p className="text-xs text-[#d7d3ca]">Open the lecture in the study workspace to watch this moment and browse its matching passages.</p>
+                  <button type="button" onClick={() => setTheaterOpen(true)} className="inline-flex items-center gap-1 text-xs font-mono text-[#ff9e44] hover:underline cursor-pointer">Open study workspace <ExternalLink size={13} /></button>
                 </div>
               ) : (
-                <div ref={playerAreaRef} className="flex min-h-32 flex-col items-center justify-center rounded-lg border border-dashed border-white/15 bg-[#07080b] px-6 py-5 text-center">
-                  <div className="mb-1.5 font-mono-tech text-sm uppercase tracking-[0.16em] text-[#34d399]">TRACE // INLINE PLAYER</div>
-                  <p className="font-display text-lg font-semibold text-white">Select a retrieved lecture source</p>
-                  <p className="mt-1 text-sm text-[#aaa79f]">The video opens here; matching transcript chunks are listed below.</p>
+                <div ref={playerAreaRef} className="flex min-h-24 flex-col items-center justify-center rounded-lg border border-dashed border-white/15 bg-[#07080b] px-4 py-3.5 text-center">
+                  <div className="mb-1 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#34d399]">TRACE // INLINE PLAYER</div>
+                  <p className="font-display text-sm font-semibold text-white">Select a retrieved lecture source</p>
+                  <p className="mt-0.5 text-xs text-[#aaa79f]">The video opens here; matching transcript chunks are listed below.</p>
                 </div>
               )}
 
               {loading ? (
-                <div className="rounded-md border border-[#ff4d0a]/30 bg-[#ff4d0a]/[0.04] p-8 text-center space-y-3" role="status">
-                  <Loader2 className="w-7 h-7 text-[#ff9e44] mx-auto animate-spin" />
-                  <p className="font-display text-xl font-bold text-white">Searching the lecture archive</p>
-                  <p className="font-mono-tech text-lg text-[#aaa79f] animate-pulse">QUESTION → RELATED TRANSCRIPT PASSAGES → SOURCED ANSWER</p>
+                <div className="rounded-md border border-[#ff4d0a]/30 bg-[#ff4d0a]/[0.04] p-6 text-center space-y-2" role="status">
+                  <Loader2 className="w-5 h-5 text-[#ff9e44] mx-auto animate-spin" />
+                  <p className="font-display text-base font-bold text-white">Searching the lecture archive</p>
+                  <p className="font-mono-tech text-xs text-[#aaa79f] animate-pulse">QUESTION → RELATED TRANSCRIPT PASSAGES → SOURCED ANSWER</p>
                 </div>
               ) : requestError ? (
-                <div className="rounded-md border border-red-500/30 bg-red-500/5 p-6 text-center space-y-2">
-                  <ShieldAlert className="w-7 h-7 text-[#ff9e44] mx-auto" />
-                  <p className="font-display font-bold text-white">{requestError.startsWith("Enter ") ? "A query is required" : "Could not retrieve live results"}</p>
-                  <p className="text-xl text-[#c4c0b7]">{requestError}</p>
+                <div className="rounded-md border border-red-500/30 bg-red-500/5 p-4 text-center space-y-1.5">
+                  <ShieldAlert className="w-5 h-5 text-[#ff9e44] mx-auto" />
+                  <p className="font-display font-bold text-sm text-white">{requestError.startsWith("Enter ") ? "A query is required" : "Could not retrieve live results"}</p>
+                  <p className="text-xs text-[#c4c0b7]">{requestError}</p>
                   {!requestError.startsWith("Enter ") && (
-                    <p className="font-mono-tech text-base text-[#aaa79f]">
+                    <p className="font-mono-tech text-xs text-[#aaa79f]">
                       Start the local RAG API with `.venv/bin/python kdsa_api.py`, then refresh backend status.
                     </p>
                   )}
                 </div>
               ) : result.excerpts.length === 0 ? (
-                <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-6 text-center space-y-2">
-                  <ShieldAlert className="w-7 h-7 text-[#ff9e44] mx-auto" />
-                  <p className="font-display font-bold text-white">
+                <div className="rounded-md border border-amber-500/30 bg-amber-500/5 p-4 text-center space-y-1.5">
+                  <ShieldAlert className="w-5 h-5 text-[#ff9e44] mx-auto" />
+                  <p className="font-display font-bold text-sm text-white">
                     {result.query ? "No matching transcript passages found" : "Search to retrieve real transcript passages"}
                   </p>
-                  <p className="text-xl text-[#c4c0b7]">
+                  <p className="text-xs text-[#c4c0b7]">
                     {result.query
                       ? "No transcript passages matched this question closely enough. Try a shorter phrase or a related concept."
                       : "Matching lessons, source passages, and timestamps will appear here after you search."}
@@ -761,20 +760,20 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                           selectSource(ex, i);
                         }
                       }}
-                      className={`rounded-md border p-4 transition duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9e44] ${
+                      className={`rounded-lg border p-3 sm:p-3.5 transition duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9e44] ${
                         isSelected || isHighlighted
-                          ? "border-[#ff4d0a] bg-[#ff4d0a]/[0.07] shadow-[0_0_26px_rgba(255,77,10,0.22)]"
+                          ? "border-[#ff4d0a] bg-[#ff4d0a]/[0.08] shadow-[0_0_20px_rgba(255,77,10,0.2)]"
                           : "border-white/10 bg-[#12151c] hover:border-white/25"
                       }`}
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono-tech text-lg mb-2">
-                        <div className="flex items-center gap-2">
-                          <span className="px-2 py-0.5 rounded bg-[#3b82f6] text-white font-bold">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono-tech text-xs mb-1.5">
+                        <div className="flex items-center gap-1.5">
+                          <span className="px-1.5 py-0.5 rounded bg-[#3b82f6] text-white font-bold text-[11px]">
                             [{i + 1}]
                           </span>
-                          <span className="text-[#34d399]">score={ex.score.toFixed(3)}</span>
+                          <span className="text-[#34d399] text-[11px]">score={ex.score.toFixed(3)}</span>
                         </div>
-                        <span className={`px-2 py-0.5 rounded border ${
+                        <span className={`px-1.5 py-0.5 rounded border text-[11px] ${
                           hasGenuineTime
                             ? "border-[#ff4d0a]/45 bg-[#ff4d0a]/15 text-[#ff9e44]"
                             : "border-white/20 bg-white/5 text-[#aaa79f]"
@@ -783,12 +782,12 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                         </span>
                       </div>
 
-                      <h4 className="font-display text-xl font-bold text-white mb-2">
+                      <h4 className="font-display text-sm sm:text-[15px] font-semibold text-white mb-1.5 line-clamp-1 hover:line-clamp-none">
                         {ex.video_title}
                       </h4>
 
-                      <div className="bg-black/45 p-3 rounded border border-white/5 space-y-2">
-                        <p className="font-mono-tech text-xl leading-relaxed text-[#c6c3ba]">
+                      <div className="bg-black/50 p-2.5 rounded border border-white/5 space-y-1.5">
+                        <p className="font-mono-tech text-xs sm:text-[13px] leading-relaxed text-[#c6c3ba]">
                           &ldquo;{isExpanded && ex.transcript_text ? ex.transcript_text : ex.snippet}&rdquo;
                         </p>
                         {ex.transcript_text && ex.transcript_text !== ex.snippet && (
@@ -798,23 +797,23 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                               e.stopPropagation();
                               toggleTranscriptExpand(i);
                             }}
-                            className="inline-flex items-center gap-1 font-mono-tech text-sm text-[#ff9e44] hover:underline cursor-pointer"
+                            className="inline-flex items-center gap-1 font-mono-tech text-xs text-[#ff9e44] hover:underline cursor-pointer"
                           >
                             {isExpanded ? (
                               <>
-                                <ChevronUp className="w-3.5 h-3.5" /> Collapse full transcript
+                                <ChevronUp className="w-3 h-3" /> Collapse full transcript
                               </>
                             ) : (
                               <>
-                                <ChevronDown className="w-3.5 h-3.5" /> Expand full transcript ({ex.transcript_text.length} chars)
+                                <ChevronDown className="w-3 h-3" /> Expand full transcript ({ex.transcript_text.length} chars)
                               </>
                             )}
                           </button>
                         )}
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between gap-2 font-mono-tech text-lg">
-                        <span className="text-[#aaa79f]">
+                      <div className="mt-2 flex items-center justify-between gap-2 font-mono-tech text-xs">
+                        <span className="text-[#aaa79f] text-[11px]">
                           video_id={ex.video_id || "N/A"}{hasGenuineTime ? ` · t=${ex.start_sec}s` : ""}
                         </span>
                         <div className="flex items-center gap-2">
@@ -831,7 +830,7 @@ export const ArchiveConsole = forwardRef<ArchiveConsoleHandle>(function ArchiveC
                               <ExternalLink className="w-3 h-3" />
                             </a>
                           )}
-                          <span className="text-[#34d399]">{isSelected ? "LOADED IN PLAYER" : "SELECT TO PLAY"}</span>
+                          <span className="text-[#34d399] text-[11px]">{isSelected ? "LOADED IN PLAYER" : "SELECT TO PLAY"}</span>
                         </div>
                       </div>
                     </div>

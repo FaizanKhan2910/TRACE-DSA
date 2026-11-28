@@ -33,9 +33,9 @@ const jakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "TRACE — Search Kunal Kushwaha’s Java and DSA lessons",
+  title: "TRACE — Find every second",
   description:
-    "Search Kunal Kushwaha’s Java and DSA lessons, find the exact timestamp, and check answers against the original video.",
+    "Search 69 Java and DSA lectures across 79.6 hours and jump to the exact second. Lectures by Kunal Kushwaha.",
 };
 
 export default function RootLayout({

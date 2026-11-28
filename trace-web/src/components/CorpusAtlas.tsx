@@ -84,7 +84,7 @@ export function CorpusAtlas({ onQueryTopic }: CorpusAtlasProps) {
             />
           </div>
 
-          <div className="lg:col-span-4 grid grid-cols-3 rounded-sm border border-[var(--hairline)] bg-[var(--bg-card)] p-1 gap-1">
+          <div className="lg:col-span-4 grid grid-cols-3 rounded-sm border border-[var(--hairline)] bg-[var(--bg-card)] p-0.5 gap-1">
             {[
               { id: "all" as const, label: "All (69)" },
               { id: "whisper" as const, label: "Transcript (25)" },
@@ -94,7 +94,7 @@ export function CorpusAtlas({ onQueryTopic }: CorpusAtlasProps) {
                 key={src.id}
                 type="button"
                 onClick={() => setSourceFilter(src.id)}
-                className={`font-mono-tech text-lg py-2 px-1.5 rounded-sm transition cursor-pointer ${
+                className={`font-mono-tech text-xs py-1.5 px-2 rounded-sm transition cursor-pointer ${
                   sourceFilter === src.id
                     ? "bg-[var(--ember)] text-[#090a0d] font-bold"
                     : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -109,9 +109,9 @@ export function CorpusAtlas({ onQueryTopic }: CorpusAtlasProps) {
             <button
               type="button"
               onClick={() => setMarathonOnly((m) => !m)}
-              className={`w-full font-mono-tech text-lg py-2.5 px-3.5 rounded-sm border transition flex items-center justify-center gap-2 cursor-pointer ${
+              className={`w-full font-mono-tech text-xs py-2 px-3 rounded-sm border transition flex items-center justify-center gap-1.5 cursor-pointer ${
                 marathonOnly
-                  ? "border-[var(--ember)] bg-[var(--ember)]/15 text-[var(--ember)] font-bold shadow-[0_0_20px_var(--glow-ember)]"
+                  ? "border-[var(--ember)] bg-[var(--ember)]/15 text-[var(--ember)] font-bold shadow-[0_0_16px_var(--glow-ember)]"
                   : "border-[var(--hairline-strong)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:border-[var(--ember)]"
               }`}
             >
@@ -122,13 +122,13 @@ export function CorpusAtlas({ onQueryTopic }: CorpusAtlasProps) {
         </div>
 
         {/* Phase Tabs */}
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <div className="mt-2.5 flex flex-wrap gap-1">
           {PHASES.map((ph) => (
             <button
               key={ph.id}
               type="button"
               onClick={() => setPhaseFilter(ph.id)}
-              className={`font-mono-tech text-lg px-3 py-1.5 rounded-sm border transition cursor-pointer ${
+              className={`font-mono-tech text-xs px-2.5 py-1 rounded-sm border transition cursor-pointer ${
                 phaseFilter === ph.id
                   ? "border-[var(--ember)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] font-semibold"
                   : "border-[var(--hairline)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:border-[var(--hairline-strong)]"
@@ -152,20 +152,20 @@ export function CorpusAtlas({ onQueryTopic }: CorpusAtlasProps) {
               return (
                 <div
                   key={lec.id}
-                  className="p-4 sm:px-5 sm:py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3 hover:bg-[var(--bg-elevated)]/70 transition"
+                  className="p-3.5 sm:px-4 sm:py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 hover:bg-[var(--bg-elevated)]/70 transition"
                 >
-                  <div className="flex items-start gap-3.5 min-w-0">
-                    <span className="font-mono-tech text-xl text-[var(--ink-muted)] shrink-0 pt-0.5">
+                  <div className="flex items-start gap-3 min-w-0">
+                    <span className="font-mono-tech text-xs text-[var(--ink-muted)] shrink-0 pt-0.5">
                       #{String(lec.num).padStart(2, "0")}
                     </span>
                     <div className="min-w-0">
-                      <div className="font-display font-semibold text-xl leading-snug text-[var(--ink-primary)]">
+                      <div className="font-display font-semibold text-sm sm:text-base leading-snug text-[var(--ink-primary)]">
                         {lec.title}
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 mt-1.5 font-mono-tech text-lg">
+                      <div className="flex flex-wrap items-center gap-1.5 mt-1 font-mono-tech text-xs">
                         <span className="text-[var(--ink-muted)]">{lec.phase_label}</span>
                         <span
-                          className={`px-2 py-0.5 rounded-sm border ${
+                          className={`px-1.5 py-0.5 rounded-sm border text-[11px] ${
                             isMarathon
                               ? "border-[#ff4d0a]/50 bg-[#ff4d0a]/15 text-[var(--ember)] font-bold"
                               : "border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]"
@@ -175,7 +175,7 @@ export function CorpusAtlas({ onQueryTopic }: CorpusAtlasProps) {
                           {isMarathon ? " ★ MARATHON" : ""}
                         </span>
                         <span
-                          className={`px-2 py-0.5 rounded-sm border ${
+                          className={`px-1.5 py-0.5 rounded-sm border text-[11px] ${
                             isWhisper
                               ? "border-[#1cb67c]/40 bg-[#1cb67c]/10 text-[var(--emerald)]"
                               : "border-[var(--hairline)] bg-[var(--bg-surface)] text-[var(--ink-muted)]"
@@ -187,14 +187,14 @@ export function CorpusAtlas({ onQueryTopic }: CorpusAtlasProps) {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0 pl-8 md:pl-0">
+                  <div className="flex items-center gap-2 shrink-0 pl-6 md:pl-0">
                     <a
                       href={lec.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono-tech text-lg px-3 py-1.5 rounded-sm border border-[var(--hairline-strong)] hover:border-[var(--ember)] transition inline-flex items-center gap-1"
+                      className="font-mono-tech text-xs px-2.5 py-1 rounded-sm border border-[var(--hairline-strong)] hover:border-[var(--ember)] transition inline-flex items-center gap-1"
                     >
-                      Watch
+                      Watch on YouTube
                       <ArrowUpRight className="w-3 h-3" />
                     </a>
                     <button
@@ -204,10 +204,10 @@ export function CorpusAtlas({ onQueryTopic }: CorpusAtlasProps) {
                           `Summarize key algorithms and edge cases taught in ${lec.title.split(" - ")[0]}`
                         )
                       }
-                      className="font-mono-tech text-lg px-3 py-1.5 rounded-sm bg-[var(--ember)]/15 text-[var(--ember)] border border-[var(--ember)]/40 hover:bg-[var(--ember)] hover:text-[#090a0d] font-semibold transition inline-flex items-center gap-1 cursor-pointer"
+                      className="font-mono-tech text-xs px-2.5 py-1 rounded-sm bg-[var(--ember)]/15 text-[var(--ember)] border border-[var(--ember)]/40 hover:bg-[var(--ember)] hover:text-[#090a0d] font-semibold transition inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Zap className="w-3 h-3" />
-                      Ask about lesson
+                      Ask about this lesson
                     </button>
                   </div>
                 </div>
@@ -221,11 +221,11 @@ export function CorpusAtlas({ onQueryTopic }: CorpusAtlasProps) {
             <button
               type="button"
               onClick={() => setExpanded((e) => !e)}
-              className="font-mono-tech text-xl px-5 py-2.5 rounded-sm border border-[var(--hairline-strong)] bg-[var(--bg-card)] hover:border-[var(--ember)] transition cursor-pointer"
+              className="font-mono-tech text-xs sm:text-sm px-4 py-2 rounded-sm border border-[var(--hairline-strong)] bg-[var(--bg-card)] hover:border-[var(--ember)] transition cursor-pointer"
             >
               {expanded
-                ? "Collapse List ↑"
-                : `Show All ${filtered.length} Indexed Lectures ↓`}
+                ? "Show fewer lectures ↑"
+                : `Show all ${filtered.length} lectures ↓`}
             </button>
           </div>
         )}
